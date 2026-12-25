@@ -1,0 +1,30 @@
+
+syntax = "proto3";
+
+package greeting;
+
+option java_package = "com.proto";
+option java_multiple_files = true;
+
+service GreetingService {
+
+  // 1. Unary RPC: 1 Request → 1 Response
+  rpc greet(Request) returns (Response);
+
+  // 2. Server Streaming: 1 Request → Multiple Responses
+  rpc greetMany(Request) returns (stream Response);
+
+  // 3. Client Streaming: Multiple Requests → 1 Response
+  rpc greetLong(stream Request) returns (Response);
+
+  //4. BI-Streaming: Multiple Requests → Multi Response
+  rpc greetStream(stream Request) returns (stream Response);
+}
+
+message Request {
+  string name = 1;
+}
+
+message Response {
+  string response = 1;
+}
